@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thesis Details | ThesisHub</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #100d20;
+            color: white;
+        }
+
+        header {
+            padding: 22px 8%;
+            background: #1b1630;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 { color: #a78bfa; }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 35px;
+            background: #211b38;
+            border: 1px solid #49346b;
+            border-radius: 16px;
+        }
+
+        h1 {
+            color: #c4b5fd;
+            margin-bottom: 25px;
+        }
+
+        .info {
+            color: #bbb;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        h2 {
+            color: #a78bfa;
+            margin: 30px 0 15px;
+        }
+
+        .abstract {
+            color: #ddd;
+            line-height: 1.8;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #39285d;
+            color: #c4b5fd;
+            padding: 8px 14px;
+            border-radius: 20px;
+            margin: 6px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 35px;
+        }
+
+        .actions a {
+            padding: 14px 22px;
+            border-radius: 9px;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(135deg, #a78bfa, #6d28d9);
+        }
+
+        .actions a:hover { background: #7c3aed; }
+
+        .back {
+            display: inline-block;
+            margin-top: 30px;
+            color: #c4b5fd;
+            text-decoration: none;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 22px;
+            }
+
+            header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>ThesisHub</h2>
+    <a href="repository.html">← Repository</a>
+</header>
+
+<main class="container" id="details">
+    <p class="info">Loading thesis details...</p>
+</main>
+
+<script>
+const API_URL = "http://localhost:5000/api/thesis";
+
+if (!localStorage.getItem("token")) {
+    window.location.href = "login.html";
+}
+
+async function loadThesisDetails() {
+    const details = document.getElementById("details");
+
+    const params = new URLSearchParams(window.location.search);
+    const thesisId = params.get("id");
+
+    if (!thesisId) {
+        details.innerHTML = "<p>Thesis ID is missing.</p>";
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_URL}/${encodeURIComponent(thesisId)}`);
+        const thesis = await response.json();
+
+        if (!response.ok) {
+            throw new Error(thesis.message || "Thesis not found");
+        }
+
+        details.innerHTML = "";
+
+        const title = document.createElement("h1");
+        title.textContent = thesis.title;
+
+        const author = document.createElement("p");
+        author.className = "info";
+        author.textContent = "Author: " + thesis.author;
+
+        const department = document.createElement("p");
+        department.className = "info";
+        department.textContent = "Department: " + thesis.department;
+
+        const year = document.createElement("p");
+        year.className = "info";
+        year.textContent = "Publication Year: " + thesis.year;
+
+        const abstractHeading = document.createElement("h2");
+        abstractHeading.textContent = "Abstract";
+
+        const abstract = document.createElement("p");
+        abstract.className = "abstract";
+        abstract.textContent = thesis.abstract;
+
+        const keywordHeading = document.createElement("h2");
+        keywordHeading.textContent = "Keywords";
+
+        details.append(
+            title,
+            author,
+            department,
+            year,
+            abstractHeading,
+            abstract,
+            keywordHeading
+        );
+
+        (thesis.keywords || []).forEach(keyword => {
+            const tag = document.createElement("span");
+            tag.className = "tag";
+            tag.textContent = keyword;
+            details.appendChild(tag);
+        });
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        if (thesis.fileUrl) {
+            const pdfUrl = `http://localhost:5000${thesis.fileUrl}`;
+
+            const view = document.createElement("a");
+            view.href = pdfUrl;
+            view.target = "_blank";
+            view.rel = "noopener";
+            view.textContent = "📖 View PDF";
+
+            const download = document.createElement("a");
+            download.href = pdfUrl;
+            download.download = "";
+            download.textContent = "⬇ Download PDF";
+
+            actions.append(view, download);
+        } else {
+            const noPdf = document.createElement("p");
+            noPdf.className = "info";
+            noPdf.textContent = "PDF file is not available for this thesis.";
+            actions.appendChild(noPdf);
+        }
+
+        details.appendChild(actions);
+
+        const back = document.createElement("a");
+        back.className = "back";
+        back.href = "repository.html";
+        back.textContent = "← Back to Repository";
+
+        details.appendChild(back);
+
+    } catch (error) {
+        details.innerHTML = `<p class="info">${error.message}</p>
+        <a class="back" href="repository.html">← Back to Repository</a>`;
+    }
+}
+
+loadThesisDetails();
+</script>
+
+</body>
+</html>

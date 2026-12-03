@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThesisHub | Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>ThesisHub</span>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="dashboard.html" class="nav-link active">
+                <i class="fas fa-house"></i> Dashboard
+            </a>
+
+            <a href="repository.html" class="nav-link">
+                <i class="fas fa-book-open"></i> Repository
+            </a>
+
+            <a href="upload.html" class="nav-link">
+                <i class="fas fa-cloud-arrow-up"></i> Upload Thesis
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="avatar" id="sidebarAvatar">U</div>
+                <div>
+                    <h4 id="sidebarName">User</h4>
+                    <p>Research Member</p>
+                </div>
+            </div>
+
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Manage your academic research workspace.</p>
+            </div>
+
+            <div class="top-profile">
+                <div class="avatar" id="topAvatar">U</div>
+                <span id="topName">User</span>
+            </div>
+        </header>
+
+
+        <!-- WELCOME -->
+        <section class="welcome-banner">
+
+            <div>
+                <span class="welcome-label">YOUR RESEARCH WORKSPACE</span>
+
+                <h1 id="welcomeMessage">Welcome!</h1>
+
+                <p>
+                    Discover knowledge, explore research and share
+                    your academic contributions.
+                </p>
+
+                <a href="repository.html" class="welcome-btn">
+                    Explore Repository <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="banner-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-section">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div>
+                    <p>Total Theses</p>
+                    <h2 id="totalTheses">--</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div>
+                    <p>Departments</p>
+                    <h2 id="totalDepartments">--</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div>
+                    <p>Latest Research Year</p>
+                    <h2 id="latestYear">--</h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE AND QUICK ACTIONS -->
+        <section class="middle-section">
+
+            <div class="panel profile-panel">
+
+                <div class="section-heading">
+                    <h2>My Profile</h2>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+
+                <div class="profile-details">
+
+                    <div class="profile-avatar" id="profileAvatar">U</div>
+
+                    <div>
+                        <h3 id="userName">Loading...</h3>
+                        <p id="userEmail">Loading...</p>
+                        <span class="member-badge">Research Member</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel quick-panel">
+
+                <div class="section-heading">
+                    <h2>Quick Actions</h2>
+                    <i class="fas fa-bolt"></i>
+                </div>
+
+                <a href="upload.html" class="action-link">
+                    <div class="action-icon">
+                        <i class="fas fa-cloud-arrow-up"></i>
+                    </div>
+                    <div>
+                        <h3>Upload Thesis</h3>
+                        <p>Share your research work</p>
+                    </div>
+                    <i class="fas fa-arrow-right arrow"></i>
+                </a>
+
+                <a href="repository.html" class="action-link">
+                    <div class="action-icon">
+                        <i class="fas fa-magnifying-glass"></i>
+                    </div>
+                    <div>
+                        <h3>Explore Repository</h3>
+                        <p>Discover academic research</p>
+                    </div>
+                    <i class="fas fa-arrow-right arrow"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT UPLOADS -->
+        <section class="panel recent-panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Research</h2>
+                    <p>Recently added theses in the repository.</p>
+                </div>
+
+                <a href="repository.html">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div id="recentTheses" class="recent-list">
+                <p class="loading">Loading recent research...</p>
+            </div>
+
+        </section>
+
+
+        <footer>
+            © 2026 ThesisHub. Empowering Academic Research.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
