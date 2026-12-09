@@ -5,20 +5,29 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+
     email: {
         type: String,
         required: true,
         unique: true
     },
+
     password: {
         type: String,
         required: true
     },
+
     role: {
         type: String,
         enum: ["Admin", "Member"],
         default: "Member"
     },
+
+    profilePhoto: {
+        type: String,
+        default: ""
+    },
+
     createdAt: {
         type: Date,
         default: Date.now
