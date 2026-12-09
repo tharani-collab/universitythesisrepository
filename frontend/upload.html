@@ -1,186 +1,377 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Upload Thesis | ThesisHub</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-    box-sizing: border-box;
-}
+    <title>ThesisHub | Upload Thesis</title>
 
-body {
-    margin: 0;
-    padding: 30px;
-    font-family: Arial, sans-serif;
-    background: #0f0b1d;
-    color: white;
-}
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/page.css">
 
-.container {
-    max-width: 650px;
-    margin: 30px auto;
-    padding: 35px;
-    background: #1c1530;
-    border: 1px solid #49346b;
-    border-radius: 18px;
-    box-shadow: 0 10px 35px #0005;
-}
-
-h1 {
-    color: #c4b5fd;
-    text-align: center;
-}
-
-p {
-    text-align: center;
-    color: #aaa;
-}
-
-input, textarea {
-    width: 100%;
-    padding: 13px;
-    margin: 9px 0 18px;
-    border: 1px solid #594477;
-    border-radius: 8px;
-    background: #110d20;
-    color: white;
-}
-
-label {
-    color: #ddd;
-}
-
-textarea {
-    height: 100px;
-    resize: vertical;
-}
-
-button {
-    width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 9px;
-    background: linear-gradient(135deg, #a78bfa, #6d28d9);
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.back {
-    display: block;
-    text-align: center;
-    color: #c4b5fd;
-    margin-top: 20px;
-    text-decoration: none;
-}
-
-#message {
-    text-align: center;
-    margin-top: 15px;
-}
-</style>
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
 
-<div class="container">
+    <div class="dashboard">
 
-<h1>Upload Your Thesis</h1>
-<p>Share your research with the academic community.</p>
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
 
-<form id="thesisUploadForm">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>ThesisHub</span>
+            </div>
 
-<label>Thesis Title</label>
-<input type="text" id="title" required>
+            <p class="menu-title">MAIN MENU</p>
 
-<label>Author Name</label>
-<input type="text" id="author" required>
+            <nav>
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fas fa-chart-pie"></i>
+                    Dashboard
+                </a>
 
-<label>Department</label>
-<input type="text" id="department" required>
+                <a href="repository.html" class="nav-link">
+                    <i class="fas fa-book-open"></i>
+                    Repository
+                </a>
 
-<label>Abstract</label>
-<textarea id="abstract" required></textarea>
+                <a href="upload.html" class="nav-link active">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    Upload Thesis
+                </a>
+            </nav>
 
-<label>Keywords (comma separated)</label>
-<input type="text" id="keywords">
+            <div class="department-menu">
 
-<label>Publication Year</label>
-<input type="number" id="year" min="1900" max="2100" required>
+                <button class="department-toggle" id="departmentToggle">
+                    <span>
+                        <i class="fas fa-building"></i>
+                        Departments
+                    </span>
 
-<label>Upload PDF</label>
-<input type="file" id="pdf" accept=".pdf,application/pdf" required>
+                    <i class="fas fa-chevron-down department-arrow"></i>
+                </button>
 
-<button type="submit">Upload Thesis</button>
+                <div class="department-list" id="departmentList"></div>
 
-<p id="message"></p>
+            </div>
 
-</form>
+            <div class="admin-section" id="adminSection" style="display: none;">
 
-<a href="repository.html" class="back">← Back to Repository</a>
+                <p class="menu-title">ADMIN</p>
 
-</div>
+                <a href="dashboard.html#manage-departments" class="admin-btn">
+                    <i class="fas fa-cog"></i>
+                    Manage Departments
+                </a>
 
-<script>
-const API_URL = "http://localhost:5000/api/thesis";
+            </div>
 
-const form = document.getElementById("thesisUploadForm");
-const message = document.getElementById("message");
+            <div class="sidebar-bottom">
 
-form.addEventListener("submit", async function(event) {
-    event.preventDefault();
+                <div class="sidebar-user">
 
-    const pdf = document.getElementById("pdf").files[0];
+                    <div class="avatar">
+                        <span id="sidebarInitial">U</span>
 
-    if (!pdf || pdf.type !== "application/pdf") {
-        message.textContent = "Please select a valid PDF file!";
-        message.style.color = "red";
-        return;
-    }
+                        <img
+                            id="sidebarAvatar"
+                            class="avatar"
+                            alt="Profile"
+                            style="display: none;"
+                        >
+                    </div>
 
-    const formData = new FormData();
+                    <div class="sidebar-user-info">
+                        <h4 id="sidebarName">User</h4>
+                        <p id="sidebarRole">Research Member</p>
+                    </div>
 
-    formData.append("title", document.getElementById("title").value);
-    formData.append("author", document.getElementById("author").value);
-    formData.append("department", document.getElementById("department").value);
-    formData.append("abstract", document.getElementById("abstract").value);
-    formData.append("keywords", document.getElementById("keywords").value);
-    formData.append("year", document.getElementById("year").value);
-    formData.append("pdf", pdf);
+                </div>
 
-    try {
-        message.textContent = "Uploading...";
-        message.style.color = "orange";
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
 
-        const response = await fetch(API_URL, {
-            method: "POST",
-            body: formData
-        });
+            </div>
 
-        const data = await response.json();
+        </aside>
 
-        if (!response.ok) {
-            throw new Error(data.message || "Upload failed");
+        <!-- MAIN CONTENT -->
+        <main class="page-main">
+
+            <div class="page-heading">
+
+                <h1>Upload Thesis</h1>
+
+                <p>
+                    Share your research work with the academic community.
+                </p>
+
+            </div>
+
+            <div class="upload-container">
+
+                <form id="thesisUploadForm">
+
+                    <div class="form-group">
+
+                        <label for="title">Thesis Title</label>
+
+                        <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            placeholder="Enter thesis title"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="author">Author Name</label>
+
+                        <input
+                            type="text"
+                            id="author"
+                            name="author"
+                            placeholder="Enter author name"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="department">Department</label>
+
+                        <input
+                            type="text"
+                            id="department"
+                            name="department"
+                            placeholder="Enter department"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="abstract">Abstract</label>
+
+                        <textarea
+                            id="abstract"
+                            name="abstract"
+                            rows="5"
+                            placeholder="Write your thesis abstract"
+                            required
+                        ></textarea>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="keywords">Keywords</label>
+
+                        <input
+                            type="text"
+                            id="keywords"
+                            name="keywords"
+                            placeholder="AI, Machine Learning, Python"
+                        >
+
+                        <small>Separate keywords using commas.</small>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="year">Publication Year</label>
+
+                        <input
+                            type="number"
+                            id="year"
+                            name="year"
+                            min="1900"
+                            max="2100"
+                            placeholder="2026"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="pdf">Upload PDF</label>
+
+                        <input
+                            type="file"
+                            id="pdf"
+                            name="pdf"
+                            accept=".pdf,application/pdf"
+                            required
+                        >
+
+                        <small>Only PDF files are accepted.</small>
+
+                    </div>
+
+                    <button type="submit" id="uploadButton">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        Upload Thesis
+                    </button>
+
+                    <p id="message"></p>
+
+                </form>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="js/common-sidebar.js"></script>
+
+    <script>
+
+        const API_URL = "http://localhost:5000/api/thesis";
+
+        const token = localStorage.getItem("token");
+
+        const uploadForm = document.getElementById("thesisUploadForm");
+        const uploadButton = document.getElementById("uploadButton");
+        const message = document.getElementById("message");
+
+        // CHECK LOGIN
+        if (!token) {
+            window.location.href = "login.html";
         }
 
-        message.textContent = "Thesis uploaded successfully!";
-        message.style.color = "#4ade80";
+        // UPLOAD THESIS
+        uploadForm.addEventListener("submit", async (event) => {
 
-        form.reset();
+            event.preventDefault();
 
-        setTimeout(() => {
-            window.location.href = "repository.html";
-        }, 1200);
+            const pdfFile = document.getElementById("pdf").files[0];
 
-    } catch (error) {
-        message.textContent = error.message;
-        message.style.color = "#f87171";
-    }
-});
-</script>
+            if (!pdfFile) {
+
+                message.textContent = "Please select a PDF file.";
+                message.style.color = "red";
+
+                return;
+            }
+
+            if (pdfFile.type !== "application/pdf") {
+
+                message.textContent = "Only PDF files are allowed.";
+                message.style.color = "red";
+
+                return;
+            }
+
+            const formData = new FormData();
+
+            formData.append(
+                "title",
+                document.getElementById("title").value.trim()
+            );
+
+            formData.append(
+                "author",
+                document.getElementById("author").value.trim()
+            );
+
+            formData.append(
+                "department",
+                document.getElementById("department").value.trim()
+            );
+
+            formData.append(
+                "abstract",
+                document.getElementById("abstract").value.trim()
+            );
+
+            const keywords = document.getElementById("keywords").value
+                .split(",")
+                .map(keyword => keyword.trim())
+                .filter(keyword => keyword !== "");
+
+            keywords.forEach(keyword => {
+                formData.append("keywords", keyword);
+            });
+
+            formData.append(
+                "year",
+                document.getElementById("year").value
+            );
+
+            formData.append("pdf", pdfFile);
+
+            try {
+
+                uploadButton.disabled = true;
+                uploadButton.textContent = "Uploading...";
+
+                message.textContent = "";
+
+                const response = await fetch(API_URL, {
+
+                    method: "POST",
+
+                    headers: {
+                        Authorization: "Bearer " + token
+                    },
+
+                    body: formData
+
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message || "Thesis upload failed"
+                    );
+
+                }
+
+                message.textContent = "Thesis uploaded successfully!";
+                message.style.color = "green";
+
+                uploadForm.reset();
+
+                setTimeout(() => {
+
+                    window.location.href = "repository.html";
+
+                }, 1500);
+
+            } catch (error) {
+
+                message.textContent = error.message;
+                message.style.color = "red";
+
+            } finally {
+
+                uploadButton.disabled = false;
+
+                uploadButton.innerHTML =
+                    '<i class="fas fa-cloud-upload-alt"></i> Upload Thesis';
+
+            }
+
+        });
+
+    </script>
 
 </body>
 </html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ThesisHub | Department</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/page.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>ThesisHub</span>
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <nav>
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fas fa-chart-pie"></i>
+                    Dashboard
+                </a>
+
+                <a href="repository.html" class="nav-link active">
+                    <i class="fas fa-book-open"></i>
+                    Repository
+                </a>
+
+                <a href="upload.html" class="nav-link">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    Upload Thesis
+                </a>
+            </nav>
+
+            <div class="department-menu">
+
+                <button class="department-toggle" id="departmentToggle">
+                    <span>
+                        <i class="fas fa-building"></i>
+                        Departments
+                    </span>
+
+                    <i class="fas fa-chevron-down department-arrow"></i>
+                </button>
+
+                <div class="department-list" id="departmentList"></div>
+
+            </div>
+
+            <div class="admin-section" id="adminSection" style="display: none;">
+
+                <p class="menu-title">ADMIN</p>
+
+                <a href="dashboard.html#manage-departments" class="admin-btn">
+                    <i class="fas fa-cog"></i>
+                    Manage Departments
+                </a>
+
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-user">
+
+                    <div class="avatar">
+                        <span id="sidebarInitial">U</span>
+
+                        <img
+                            id="sidebarAvatar"
+                            class="avatar"
+                            alt="Profile"
+                            style="display: none;"
+                        >
+                    </div>
+
+                    <div class="sidebar-user-info">
+                        <h4 id="sidebarName">User</h4>
+                        <p id="sidebarRole">Research Member</p>
+                    </div>
+
+                </div>
+
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="page-main">
+
+            <div class="page-heading">
+
+                <a href="repository.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Departments
+                </a>
+
+                <h1 id="departmentTitle">Department</h1>
+
+                <p id="departmentDescription">
+                    Explore research papers from this department.
+                </p>
+
+            </div>
+
+            <div class="repository-toolbar">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search thesis by title, author or keyword..."
+                >
+
+                <span id="thesisCount">Loading theses...</span>
+
+            </div>
+
+            <section class="thesis-grid" id="thesisGrid">
+
+                <p class="empty">Loading theses...</p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/common-sidebar.js"></script>
+
+    <script>
+
+        const API_URL = "http://localhost:5000/api/thesis";
+
+        const token = localStorage.getItem("token");
+
+        const selectedDepartment =
+            localStorage.getItem("selectedDepartment");
+
+        const departmentTitle =
+            document.getElementById("departmentTitle");
+
+        const departmentDescription =
+            document.getElementById("departmentDescription");
+
+        const thesisGrid =
+            document.getElementById("thesisGrid");
+
+        const searchInput =
+            document.getElementById("searchInput");
+
+        const thesisCount =
+            document.getElementById("thesisCount");
+
+        let departmentTheses = [];
+
+        // CHECK LOGIN AND DEPARTMENT
+        if (!token) {
+
+            window.location.href = "login.html";
+
+        } else if (!selectedDepartment) {
+
+            window.location.href = "repository.html";
+
+        } else {
+
+            departmentTitle.textContent = selectedDepartment;
+
+            departmentDescription.textContent =
+                "Explore research papers and academic projects from " +
+                selectedDepartment + ".";
+
+        }
+
+        // LOAD THESES
+        async function loadTheses() {
+
+            try {
+
+                const response = await fetch(API_URL, {
+
+                    method: "GET",
+
+                    headers: {
+                        Authorization: "Bearer " + token
+                    }
+
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message || "Unable to load theses"
+                    );
+
+                }
+
+                const allTheses = data.theses || [];
+
+                departmentTheses = allTheses.filter(thesis => {
+
+                    return (
+                        thesis.department &&
+                        thesis.department.toLowerCase().trim() ===
+                        selectedDepartment.toLowerCase().trim()
+                    );
+
+                });
+
+                displayTheses(departmentTheses);
+
+            } catch (error) {
+
+                thesisGrid.innerHTML =
+                    `<p class="empty">${error.message}</p>`;
+
+                thesisCount.textContent = "Unable to load theses";
+
+            }
+
+        }
+
+        // DISPLAY THESES
+        function displayTheses(theses) {
+
+            thesisGrid.innerHTML = "";
+
+            thesisCount.textContent =
+                theses.length + " Theses Found";
+
+            if (theses.length === 0) {
+
+                thesisGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-book-open"></i>
+                        <h3>No Theses Found</h3>
+                        <p>No research papers are available in this department.</p>
+                    </div>
+                `;
+
+                return;
+
+            }
+
+            theses.forEach(thesis => {
+
+                const card = document.createElement("div");
+
+                card.className = "thesis-card";
+
+                const title = document.createElement("h3");
+                title.textContent = thesis.title || "Untitled Thesis";
+
+                const author = document.createElement("p");
+                author.className = "thesis-author";
+                author.textContent =
+                    "Author: " + (thesis.author || "Unknown");
+
+                const year = document.createElement("p");
+                year.className = "thesis-year";
+                year.textContent =
+                    "Year: " + (thesis.year || "Not specified");
+
+                const abstract = document.createElement("p");
+                abstract.className = "thesis-abstract";
+                abstract.textContent =
+                    thesis.abstract || "No abstract available.";
+
+                const keywordContainer =
+                    document.createElement("div");
+
+                keywordContainer.className = "keywords";
+
+                (thesis.keywords || []).forEach(keyword => {
+
+                    const tag = document.createElement("span");
+
+                    tag.textContent = keyword;
+
+                    keywordContainer.appendChild(tag);
+
+                });
+
+                const viewButton = document.createElement("a");
+
+                viewButton.className = "view-details-btn";
+
+                viewButton.href =
+                    "details.html?id=" +
+                    encodeURIComponent(thesis._id);
+
+                viewButton.textContent = "View Details";
+
+                card.append(
+                    title,
+                    author,
+                    year,
+                    abstract,
+                    keywordContainer,
+                    viewButton
+                );
+
+                thesisGrid.appendChild(card);
+
+            });
+
+        }
+
+        // SEARCH THESES
+        searchInput.addEventListener("input", () => {
+
+            const search = searchInput.value
+                .toLowerCase()
+                .trim();
+
+            const filteredTheses = departmentTheses.filter(thesis => {
+
+                const title = (thesis.title || "").toLowerCase();
+
+                const author = (thesis.author || "").toLowerCase();
+
+                const abstract = (thesis.abstract || "").toLowerCase();
+
+                const keywords = (thesis.keywords || [])
+                    .join(" ")
+                    .toLowerCase();
+
+                return (
+                    title.includes(search) ||
+                    author.includes(search) ||
+                    abstract.includes(search) ||
+                    keywords.includes(search)
+                );
+
+            });
+
+            displayTheses(filteredTheses);
+
+        });
+
+        if (token && selectedDepartment) {
+            loadTheses();
+        }
+
+    </script>
+
+</body>
+</html>

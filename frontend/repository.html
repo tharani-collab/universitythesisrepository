@@ -1,282 +1,287 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>ThesisHub | Repository</title>
 
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/page.css">
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #100d20;
-            color: white;
-        }
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 22px 8%;
-            background: #1b1630;
-        }
-
-        header h2 { color: #a78bfa; }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-        }
-
-        nav a:hover { color: #c4b5fd; }
-
-        .container { padding: 45px 8%; }
-
-        h1 { font-size: 32px; margin-bottom: 12px; }
-
-        .subtitle {
-            color: #aaa;
-            margin-bottom: 30px;
-        }
-
-        .search-box {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-
-        input {
-            flex: 1;
-            padding: 14px;
-            border-radius: 8px;
-            border: 1px solid #51446e;
-            background: #211b38;
-            color: white;
-            outline: none;
-        }
-
-        button {
-            padding: 12px 20px;
-            background: #8b5cf6;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        button:hover { background: #7c3aed; }
-
-        .thesis-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 22px;
-        }
-
-        .thesis-card {
-            background: #211b38;
-            padding: 25px;
-            border-radius: 14px;
-            border: 1px solid #393052;
-            transition: 0.3s;
-        }
-
-        .thesis-card:hover {
-            transform: translateY(-5px);
-            border-color: #8b5cf6;
-        }
-
-        .thesis-card h3 {
-            color: #c4b5fd;
-            margin-bottom: 15px;
-        }
-
-        .thesis-card p {
-            color: #bbb;
-            margin-bottom: 10px;
-            line-height: 1.5;
-        }
-
-        .tag {
-            display: inline-block;
-            background: #39285d;
-            color: #c4b5fd;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            margin: 5px 5px 10px 0;
-        }
-
-        .view-btn {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 12px 18px;
-            background: linear-gradient(135deg, #a78bfa, #6d28d9);
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-        }
-
-        .view-btn:hover { background: #7c3aed; }
-
-        .empty {
-            color: #aaa;
-            text-align: center;
-            grid-column: 1 / -1;
-            padding: 30px;
-        }
-
-        @media(max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            .search-box { flex-direction: column; }
-        }
-    </style>
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
 
-<header>
-    <h2>ThesisHub</h2>
+    <div class="dashboard">
 
-    <nav>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="repository.html">Repository</a>
-        <a href="login.html" onclick="logout()">Logout</a>
-    </nav>
-</header>
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
 
-<main class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>ThesisHub</span>
+            </div>
 
-    <h1>Thesis Repository</h1>
+            <p class="menu-title">MAIN MENU</p>
 
-    <p class="subtitle">
-        Explore academic research papers and university theses.
-    </p>
+            <nav>
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fas fa-chart-pie"></i>
+                    Dashboard
+                </a>
 
-    <div class="search-box">
-        <input
-            type="text"
-            id="searchInput"
-            placeholder="Search by title, author or department..."
-        >
-        <button onclick="searchThesis()">Search</button>
+                <a href="repository.html" class="nav-link active">
+                    <i class="fas fa-book-open"></i>
+                    Repository
+                </a>
+
+                <a href="upload.html" class="nav-link">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    Upload Thesis
+                </a>
+            </nav>
+
+            <div class="department-menu">
+
+                <button class="department-toggle" id="departmentToggle">
+                    <span>
+                        <i class="fas fa-building"></i>
+                        Departments
+                    </span>
+
+                    <i class="fas fa-chevron-down department-arrow"></i>
+                </button>
+
+                <div class="department-list" id="departmentList"></div>
+
+            </div>
+
+            <div class="admin-section" id="adminSection" style="display: none;">
+
+                <p class="menu-title">ADMIN</p>
+
+                <a href="dashboard.html#manage-departments" class="admin-btn">
+                    <i class="fas fa-cog"></i>
+                    Manage Departments
+                </a>
+
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-user">
+
+                    <div class="avatar">
+                        <span id="sidebarInitial">U</span>
+
+                        <img
+                            id="sidebarAvatar"
+                            class="avatar"
+                            alt="Profile"
+                            style="display: none;"
+                        >
+                    </div>
+
+                    <div class="sidebar-user-info">
+                        <h4 id="sidebarName">User</h4>
+                        <p id="sidebarRole">Research Member</p>
+                    </div>
+
+                </div>
+
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="page-main">
+
+            <div class="page-heading">
+
+                <h1>Thesis Repository</h1>
+
+                <p>
+                    Explore research collections across different academic
+                    departments. Select a department to discover its research papers.
+                </p>
+
+            </div>
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search departments..."
+                >
+
+            </div>
+
+            <p class="department-count" id="departmentCount">
+                Loading departments...
+            </p>
+
+            <section class="department-grid" id="departmentGrid">
+
+                <p class="empty">Loading departments...</p>
+
+            </section>
+
+        </main>
+
     </div>
 
-    <section class="thesis-list" id="thesisList">
-        <p class="empty">Loading theses...</p>
-    </section>
+    <script src="js/common-sidebar.js"></script>
 
-</main>
+    <script>
 
-<script>
-const API_URL = "http://localhost:5000/api/thesis";
+        const API_URL = "http://localhost:5000/api/departments";
 
-if (!localStorage.getItem("token")) {
-    window.location.href = "login.html";
-}
+        const token = localStorage.getItem("token");
 
-let allTheses = [];
+        const departmentGrid = document.getElementById("departmentGrid");
+        const searchInput = document.getElementById("searchInput");
+        const departmentCount = document.getElementById("departmentCount");
 
-async function loadTheses() {
-    const thesisList = document.getElementById("thesisList");
+        let allDepartments = [];
 
-    try {
-        const response = await fetch(API_URL);
-        const data = await response.json();
+        const icons = [
+            "💻", "🤖", "🌐", "📡",
+            "⚡", "⚙️", "🏗️", "🧬",
+            "🔬", "🔐", "📊", "🚗"
+        ];
 
-        if (!response.ok) {
-            throw new Error(data.message || "Unable to load theses");
+        // LOAD DEPARTMENTS
+        async function loadDepartments() {
+
+            try {
+
+                if (!token) {
+                    window.location.href = "login.html";
+                    return;
+                }
+
+                const response = await fetch(API_URL, {
+                    headers: {
+                        Authorization: "Bearer " + token
+                    }
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || "Unable to load departments"
+                    );
+                }
+
+                allDepartments = data.departments || [];
+
+                displayDepartments(allDepartments);
+
+            } catch (error) {
+
+                departmentGrid.innerHTML =
+                    `<p class="empty">${error.message}</p>`;
+
+                departmentCount.textContent =
+                    "Unable to load departments";
+
+            }
+
         }
 
-        allTheses = data.theses || [];
-        displayTheses(allTheses);
+        // DISPLAY DEPARTMENTS
+        function displayDepartments(departments) {
 
-    } catch (error) {
-        thesisList.innerHTML = `<p class="empty">${error.message}</p>`;
-    }
-}
+            departmentGrid.innerHTML = "";
 
-function displayTheses(theses) {
-    const thesisList = document.getElementById("thesisList");
-    thesisList.innerHTML = "";
+            departmentCount.textContent =
+                departments.length + " Departments Available";
 
-    if (theses.length === 0) {
-        thesisList.innerHTML = `<p class="empty">No thesis found!</p>`;
-        return;
-    }
+            if (departments.length === 0) {
 
-    theses.forEach(thesis => {
-        const card = document.createElement("div");
-        card.className = "thesis-card";
+                departmentGrid.innerHTML =
+                    '<p class="empty">No departments found!</p>';
 
-        const title = document.createElement("h3");
-        title.textContent = thesis.title;
+                return;
+            }
 
-        const author = document.createElement("p");
-        author.textContent = "Author: " + thesis.author;
+            departments.forEach((department, index) => {
 
-        const department = document.createElement("p");
-        department.textContent = "Department: " + thesis.department;
+                const card = document.createElement("div");
+                card.className = "department-card";
 
-        const abstract = document.createElement("p");
-        const shortAbstract = (thesis.abstract || "").slice(0, 130);
-        abstract.textContent = shortAbstract +
-            ((thesis.abstract || "").length > 130 ? "..." : "");
+                const icon = document.createElement("div");
+                icon.className = "department-icon";
+                icon.textContent = icons[index % icons.length];
 
-        const year = document.createElement("p");
-        year.textContent = "Year: " + thesis.year;
+                const title = document.createElement("h3");
+                title.textContent = department.name;
 
-        card.append(title, author, department, abstract, year);
+                const description = document.createElement("p");
+                description.textContent =
+                    "Explore research papers and academic projects from this department.";
 
-        if (thesis.keywords) {
-            thesis.keywords.forEach(keyword => {
-                const tag = document.createElement("span");
-                tag.className = "tag";
-                tag.textContent = keyword;
-                card.appendChild(tag);
+                const explore = document.createElement("span");
+                explore.className = "explore";
+                explore.textContent = "Explore Department →";
+
+                card.append(
+                    icon,
+                    title,
+                    description,
+                    explore
+                );
+
+                card.addEventListener("click", () => {
+
+                    localStorage.setItem(
+                        "selectedDepartment",
+                        department.name
+                    );
+
+                    window.location.href = "department.html";
+
+                });
+
+                departmentGrid.appendChild(card);
+
             });
+
         }
 
-        const viewButton = document.createElement("a");
-        viewButton.className = "view-btn";
-        viewButton.href = `thesis-details.html?id=${encodeURIComponent(thesis._id)}`;
-        viewButton.textContent = "View Full Thesis →";
+        // SEARCH DEPARTMENTS
+        searchInput.addEventListener("input", () => {
 
-        card.appendChild(viewButton);
-        thesisList.appendChild(card);
-    });
-}
+            const search = searchInput.value
+                .toLowerCase()
+                .trim();
 
-function searchThesis() {
-    const search = document.getElementById("searchInput")
-        .value.toLowerCase().trim();
+            const filtered = allDepartments.filter(department => {
 
-    const filtered = allTheses.filter(thesis =>
-        (thesis.title || "").toLowerCase().includes(search) ||
-        (thesis.author || "").toLowerCase().includes(search) ||
-        (thesis.department || "").toLowerCase().includes(search) ||
-        (thesis.abstract || "").toLowerCase().includes(search)
-    );
+                return department.name
+                    .toLowerCase()
+                    .includes(search);
 
-    displayTheses(filtered);
-}
+            });
 
-function logout() {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-}
+            displayDepartments(filtered);
 
-document.getElementById("searchInput")
-    .addEventListener("input", searchThesis);
+        });
 
-loadTheses();
-</script>
+        loadDepartments();
+
+    </script>
 
 </body>
 </html>

@@ -1,233 +1,303 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thesis Details | ThesisHub</title>
 
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+    <title>ThesisHub | Thesis Details</title>
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #100d20;
-            color: white;
-        }
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/page.css">
 
-        header {
-            padding: 22px 8%;
-            background: #1b1630;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        header h2 { color: #a78bfa; }
-
-        header a {
-            color: white;
-            text-decoration: none;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 50px auto;
-            padding: 35px;
-            background: #211b38;
-            border: 1px solid #49346b;
-            border-radius: 16px;
-        }
-
-        h1 {
-            color: #c4b5fd;
-            margin-bottom: 25px;
-        }
-
-        .info {
-            color: #bbb;
-            margin-bottom: 15px;
-            line-height: 1.6;
-        }
-
-        h2 {
-            color: #a78bfa;
-            margin: 30px 0 15px;
-        }
-
-        .abstract {
-            color: #ddd;
-            line-height: 1.8;
-        }
-
-        .tag {
-            display: inline-block;
-            background: #39285d;
-            color: #c4b5fd;
-            padding: 8px 14px;
-            border-radius: 20px;
-            margin: 6px;
-        }
-
-        .actions {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-top: 35px;
-        }
-
-        .actions a {
-            padding: 14px 22px;
-            border-radius: 9px;
-            text-decoration: none;
-            color: white;
-            background: linear-gradient(135deg, #a78bfa, #6d28d9);
-        }
-
-        .actions a:hover { background: #7c3aed; }
-
-        .back {
-            display: inline-block;
-            margin-top: 30px;
-            color: #c4b5fd;
-            text-decoration: none;
-        }
-
-        @media(max-width: 600px) {
-            .container {
-                margin: 20px;
-                padding: 22px;
-            }
-
-            header {
-                padding: 20px;
-            }
-        }
-    </style>
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
 
-<header>
-    <h2>ThesisHub</h2>
-    <a href="repository.html">← Repository</a>
-</header>
+    <div class="dashboard">
 
-<main class="container" id="details">
-    <p class="info">Loading thesis details...</p>
-</main>
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
 
-<script>
-const API_URL = "http://localhost:5000/api/thesis";
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>ThesisHub</span>
+            </div>
 
-if (!localStorage.getItem("token")) {
-    window.location.href = "login.html";
-}
+            <p class="menu-title">MAIN MENU</p>
 
-async function loadThesisDetails() {
-    const details = document.getElementById("details");
+            <nav>
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fas fa-chart-pie"></i>
+                    Dashboard
+                </a>
 
-    const params = new URLSearchParams(window.location.search);
-    const thesisId = params.get("id");
+                <a href="repository.html" class="nav-link active">
+                    <i class="fas fa-book-open"></i>
+                    Repository
+                </a>
 
-    if (!thesisId) {
-        details.innerHTML = "<p>Thesis ID is missing.</p>";
-        return;
-    }
+                <a href="upload.html" class="nav-link">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    Upload Thesis
+                </a>
+            </nav>
 
-    try {
-        const response = await fetch(`${API_URL}/${encodeURIComponent(thesisId)}`);
-        const thesis = await response.json();
+            <div class="department-menu">
 
-        if (!response.ok) {
-            throw new Error(thesis.message || "Thesis not found");
-        }
+                <button class="department-toggle" id="departmentToggle">
+                    <span>
+                        <i class="fas fa-building"></i>
+                        Departments
+                    </span>
 
-        details.innerHTML = "";
+                    <i class="fas fa-chevron-down department-arrow"></i>
+                </button>
 
-        const title = document.createElement("h1");
-        title.textContent = thesis.title;
+                <div class="department-list" id="departmentList"></div>
 
-        const author = document.createElement("p");
-        author.className = "info";
-        author.textContent = "Author: " + thesis.author;
+            </div>
 
-        const department = document.createElement("p");
-        department.className = "info";
-        department.textContent = "Department: " + thesis.department;
+            <div class="admin-section" id="adminSection" style="display: none;">
 
-        const year = document.createElement("p");
-        year.className = "info";
-        year.textContent = "Publication Year: " + thesis.year;
+                <p class="menu-title">ADMIN</p>
 
-        const abstractHeading = document.createElement("h2");
-        abstractHeading.textContent = "Abstract";
+                <a href="dashboard.html#manage-departments" class="admin-btn">
+                    <i class="fas fa-cog"></i>
+                    Manage Departments
+                </a>
 
-        const abstract = document.createElement("p");
-        abstract.className = "abstract";
-        abstract.textContent = thesis.abstract;
+            </div>
 
-        const keywordHeading = document.createElement("h2");
-        keywordHeading.textContent = "Keywords";
+            <div class="sidebar-bottom">
 
-        details.append(
-            title,
-            author,
-            department,
-            year,
-            abstractHeading,
-            abstract,
-            keywordHeading
-        );
+                <div class="sidebar-user">
 
-        (thesis.keywords || []).forEach(keyword => {
-            const tag = document.createElement("span");
-            tag.className = "tag";
-            tag.textContent = keyword;
-            details.appendChild(tag);
-        });
+                    <div class="avatar">
+                        <span id="sidebarInitial">U</span>
 
-        const actions = document.createElement("div");
-        actions.className = "actions";
+                        <img
+                            id="sidebarAvatar"
+                            class="avatar"
+                            alt="Profile"
+                            style="display: none;"
+                        >
+                    </div>
 
-        if (thesis.fileUrl) {
-            const pdfUrl = `http://localhost:5000${thesis.fileUrl}`;
+                    <div class="sidebar-user-info">
+                        <h4 id="sidebarName">User</h4>
+                        <p id="sidebarRole">Research Member</p>
+                    </div>
 
-            const view = document.createElement("a");
-            view.href = pdfUrl;
-            view.target = "_blank";
-            view.rel = "noopener";
-            view.textContent = "📖 View PDF";
+                </div>
 
-            const download = document.createElement("a");
-            download.href = pdfUrl;
-            download.download = "";
-            download.textContent = "⬇ Download PDF";
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
 
-            actions.append(view, download);
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="page-main">
+
+            <div class="page-heading">
+
+                <a href="department.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Department
+                </a>
+
+                <h1>Thesis Details</h1>
+
+                <p>View complete research information and download the thesis PDF.</p>
+
+            </div>
+
+            <section class="details-container" id="detailsContainer">
+
+                <p class="empty">Loading thesis details...</p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/common-sidebar.js"></script>
+
+    <script>
+
+        const API_URL = "http://localhost:5000/api/thesis";
+
+        const token = localStorage.getItem("token");
+
+        const params = new URLSearchParams(window.location.search);
+
+        const thesisId = params.get("id");
+
+        const detailsContainer =
+            document.getElementById("detailsContainer");
+
+        // CHECK LOGIN AND ID
+        if (!token) {
+
+            window.location.href = "login.html";
+
+        } else if (!thesisId) {
+
+            detailsContainer.innerHTML =
+                '<p class="empty">Thesis ID is missing.</p>';
+
         } else {
-            const noPdf = document.createElement("p");
-            noPdf.className = "info";
-            noPdf.textContent = "PDF file is not available for this thesis.";
-            actions.appendChild(noPdf);
+
+            loadThesisDetails();
+
         }
 
-        details.appendChild(actions);
+        // LOAD THESIS DETAILS
+        async function loadThesisDetails() {
 
-        const back = document.createElement("a");
-        back.className = "back";
-        back.href = "repository.html";
-        back.textContent = "← Back to Repository";
+            try {
 
-        details.appendChild(back);
+                const response = await fetch(
+                    `${API_URL}/${encodeURIComponent(thesisId)}`,
+                    {
+                        method: "GET",
+                        headers: {
+                            Authorization: "Bearer " + token
+                        }
+                    }
+                );
 
-    } catch (error) {
-        details.innerHTML = `<p class="info">${error.message}</p>
-        <a class="back" href="repository.html">← Back to Repository</a>`;
-    }
-}
+                const data = await response.json();
 
-loadThesisDetails();
-</script>
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message || "Unable to load thesis details"
+                    );
+
+                }
+
+                const thesis = data.thesis || data;
+
+                displayThesis(thesis);
+
+            } catch (error) {
+
+                detailsContainer.innerHTML =
+                    `<p class="empty">${error.message}</p>`;
+
+            }
+
+        }
+
+        // DISPLAY THESIS
+        function displayThesis(thesis) {
+
+            detailsContainer.innerHTML = "";
+
+            const card = document.createElement("div");
+            card.className = "thesis-details-card";
+
+            const title = document.createElement("h2");
+            title.textContent = thesis.title || "Untitled Thesis";
+
+            const author = document.createElement("p");
+            author.textContent =
+                "Author: " + (thesis.author || "Unknown");
+
+            const department = document.createElement("p");
+            department.textContent =
+                "Department: " + (thesis.department || "Not specified");
+
+            const year = document.createElement("p");
+            year.textContent =
+                "Publication Year: " + (thesis.year || "Not specified");
+
+            const abstractHeading = document.createElement("h3");
+            abstractHeading.textContent = "Abstract";
+
+            const abstract = document.createElement("p");
+            abstract.textContent =
+                thesis.abstract || "No abstract available.";
+
+            const keywordHeading = document.createElement("h3");
+            keywordHeading.textContent = "Keywords";
+
+            const keywordContainer = document.createElement("div");
+            keywordContainer.className = "keywords";
+
+            (thesis.keywords || []).forEach(keyword => {
+
+                const tag = document.createElement("span");
+                tag.textContent = keyword;
+
+                keywordContainer.appendChild(tag);
+
+            });
+
+            card.append(
+                title,
+                author,
+                department,
+                year,
+                abstractHeading,
+                abstract,
+                keywordHeading,
+                keywordContainer
+            );
+
+            // PDF DOWNLOAD / VIEW
+            if (thesis.fileUrl) {
+
+                const fileUrl = thesis.fileUrl.startsWith("http")
+                    ? thesis.fileUrl
+                    : "http://localhost:5000/" +
+                      thesis.fileUrl.replace(/^\/+/, "");
+
+                const actions = document.createElement("div");
+                actions.className = "details-actions";
+
+                const viewButton = document.createElement("a");
+                viewButton.href = fileUrl;
+                viewButton.target = "_blank";
+                viewButton.rel = "noopener noreferrer";
+                viewButton.className = "view-details-btn";
+                viewButton.innerHTML =
+                    '<i class="fas fa-eye"></i> View PDF';
+
+                const downloadButton = document.createElement("a");
+                downloadButton.href = fileUrl;
+                downloadButton.download = "";
+                downloadButton.className = "view-details-btn";
+                downloadButton.innerHTML =
+                    '<i class="fas fa-download"></i> Download PDF';
+
+                actions.append(viewButton, downloadButton);
+
+                card.appendChild(actions);
+
+            } else {
+
+                const noFile = document.createElement("p");
+                noFile.className = "empty";
+                noFile.textContent = "PDF file is not available.";
+
+                card.appendChild(noFile);
+
+            }
+
+            detailsContainer.appendChild(card);
+
+        }
+
+    </script>
 
 </body>
 </html>

@@ -4,9 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ThesisHub | Dashboard</title>
+
     <link rel="stylesheet" href="css/dashboard.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
+
 <body>
 
 <div class="dashboard">
@@ -22,31 +25,76 @@
         <p class="menu-title">MAIN MENU</p>
 
         <nav>
+
             <a href="dashboard.html" class="nav-link active">
-                <i class="fas fa-house"></i> Dashboard
+                <i class="fas fa-house"></i>
+                <span>Dashboard</span>
             </a>
 
             <a href="repository.html" class="nav-link">
-                <i class="fas fa-book-open"></i> Repository
+                <i class="fas fa-book-open"></i>
+                <span>Repository</span>
             </a>
 
             <a href="upload.html" class="nav-link">
-                <i class="fas fa-cloud-arrow-up"></i> Upload Thesis
+                <i class="fas fa-cloud-arrow-up"></i>
+                <span>Upload Thesis</span>
             </a>
+
         </nav>
 
+        <!-- DEPARTMENTS -->
+        <div class="department-menu">
+
+            <button class="department-toggle" id="departmentToggle">
+                <span>
+                    <i class="fas fa-building"></i>
+                    Departments
+                </span>
+
+                <i class="fas fa-chevron-down department-arrow"></i>
+            </button>
+
+            <div class="department-list" id="departmentList">
+                <p class="loading">Loading departments...</p>
+            </div>
+
+        </div>
+
+        <!-- ADMIN SECTION -->
+        <div class="admin-section" id="adminSection" style="display:none;">
+
+            <p class="menu-title">ADMINISTRATION</p>
+
+            <button class="admin-btn" id="manageDepartmentsBtn">
+                <i class="fas fa-plus-circle"></i>
+                Manage Departments
+            </button>
+
+        </div>
+
+        <!-- SIDEBAR BOTTOM -->
         <div class="sidebar-bottom">
+
             <div class="sidebar-user">
-                <div class="avatar" id="sidebarAvatar">U</div>
-                <div>
+
+                <img src="" alt="Profile" class="avatar"
+                     id="sidebarAvatar" style="display:none;">
+
+                <div class="avatar" id="sidebarInitial">U</div>
+
+                <div class="sidebar-user-info">
                     <h4 id="sidebarName">User</h4>
-                    <p>Research Member</p>
+                    <p id="sidebarRole">Research Member</p>
                 </div>
+
             </div>
 
             <button class="logout-btn" onclick="logout()">
-                <i class="fas fa-right-from-bracket"></i> Logout
+                <i class="fas fa-right-from-bracket"></i>
+                Logout
             </button>
+
         </div>
 
     </aside>
@@ -55,24 +103,39 @@
     <!-- MAIN CONTENT -->
     <main class="main-content">
 
+        <!-- TOPBAR -->
         <header class="topbar">
+
             <div>
                 <h2>Dashboard</h2>
                 <p>Manage your academic research workspace.</p>
             </div>
 
             <div class="top-profile">
-                <div class="avatar" id="topAvatar">U</div>
-                <span id="topName">User</span>
+
+                <div>
+                    <span id="topName">User</span>
+                    <small id="topRole">Research Member</small>
+                </div>
+
+                <img src="" alt="Profile" class="avatar"
+                     id="topAvatar" style="display:none;">
+
+                <div class="avatar" id="topInitial">U</div>
+
             </div>
+
         </header>
 
 
-        <!-- WELCOME -->
+        <!-- WELCOME BANNER -->
         <section class="welcome-banner">
 
             <div>
-                <span class="welcome-label">YOUR RESEARCH WORKSPACE</span>
+
+                <span class="welcome-label">
+                    YOUR RESEARCH WORKSPACE
+                </span>
 
                 <h1 id="welcomeMessage">Welcome!</h1>
 
@@ -82,8 +145,10 @@
                 </p>
 
                 <a href="repository.html" class="welcome-btn">
-                    Explore Repository <i class="fas fa-arrow-right"></i>
+                    Explore Repository
+                    <i class="fas fa-arrow-right"></i>
                 </a>
+
             </div>
 
             <div class="banner-icon">
@@ -97,33 +162,44 @@
         <section class="stats-section">
 
             <div class="stat-card">
+
                 <div class="stat-icon purple">
                     <i class="fas fa-book"></i>
                 </div>
+
                 <div>
                     <p>Total Theses</p>
                     <h2 id="totalTheses">--</h2>
                 </div>
+
             </div>
 
+
             <div class="stat-card">
+
                 <div class="stat-icon blue">
                     <i class="fas fa-building"></i>
                 </div>
+
                 <div>
                     <p>Departments</p>
                     <h2 id="totalDepartments">--</h2>
                 </div>
+
             </div>
 
+
             <div class="stat-card">
+
                 <div class="stat-icon green">
                     <i class="fas fa-calendar-check"></i>
                 </div>
+
                 <div>
                     <p>Latest Research Year</p>
                     <h2 id="latestYear">--</h2>
                 </div>
+
             </div>
 
         </section>
@@ -132,6 +208,7 @@
         <!-- PROFILE AND QUICK ACTIONS -->
         <section class="middle-section">
 
+            <!-- PROFILE -->
             <div class="panel profile-panel">
 
                 <div class="section-heading">
@@ -141,19 +218,53 @@
 
                 <div class="profile-details">
 
-                    <div class="profile-avatar" id="profileAvatar">U</div>
+                    <img src="" alt="Profile"
+                         class="profile-avatar"
+                         id="profileAvatar"
+                         style="display:none;">
+
+                    <div class="profile-avatar" id="profileInitial">
+                        U
+                    </div>
 
                     <div>
+
                         <h3 id="userName">Loading...</h3>
+
                         <p id="userEmail">Loading...</p>
-                        <span class="member-badge">Research Member</span>
+
+                        <span class="member-badge" id="profileRole">
+                            Research Member
+                        </span>
+
                     </div>
 
                 </div>
 
+                <div class="profile-actions">
+
+                    <input type="file" id="profilePhotoInput"
+                           accept="image/png,image/jpeg,image/webp"
+                           hidden>
+
+                    <button id="changePhotoBtn">
+                        <i class="fas fa-camera"></i>
+                        Change Photo
+                    </button>
+
+                    <button id="removePhotoBtn">
+                        <i class="fas fa-trash"></i>
+                        Remove
+                    </button>
+
+                </div>
+
+                <p id="profileMessage"></p>
+
             </div>
 
 
+            <!-- QUICK ACTIONS -->
             <div class="panel quick-panel">
 
                 <div class="section-heading">
@@ -162,25 +273,34 @@
                 </div>
 
                 <a href="upload.html" class="action-link">
+
                     <div class="action-icon">
                         <i class="fas fa-cloud-arrow-up"></i>
                     </div>
+
                     <div>
                         <h3>Upload Thesis</h3>
                         <p>Share your research work</p>
                     </div>
+
                     <i class="fas fa-arrow-right arrow"></i>
+
                 </a>
 
+
                 <a href="repository.html" class="action-link">
+
                     <div class="action-icon">
                         <i class="fas fa-magnifying-glass"></i>
                     </div>
+
                     <div>
                         <h3>Explore Repository</h3>
                         <p>Discover academic research</p>
                     </div>
+
                     <i class="fas fa-arrow-right arrow"></i>
+
                 </a>
 
             </div>
@@ -188,16 +308,21 @@
         </section>
 
 
-        <!-- RECENT UPLOADS -->
+        <!-- RECENT RESEARCH -->
         <section class="panel recent-panel">
 
             <div class="section-heading">
+
                 <div>
                     <h2>Recent Research</h2>
                     <p>Recently added theses in the repository.</p>
                 </div>
 
-                <a href="repository.html">View All <i class="fas fa-arrow-right"></i></a>
+                <a href="repository.html">
+                    View All
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
             </div>
 
             <div id="recentTheses" class="recent-list">
@@ -214,6 +339,44 @@
     </main>
 
 </div>
+
+
+<!-- ADMIN DEPARTMENT MODAL -->
+<div class="modal-overlay" id="departmentModal">
+
+    <div class="modal">
+
+        <button class="modal-close" id="closeDepartmentModal">
+            &times;
+        </button>
+
+        <h2>Manage Departments</h2>
+
+        <p>Add or remove academic departments.</p>
+
+        <div class="department-form">
+
+            <input type="text"
+                   id="newDepartmentName"
+                   placeholder="Enter department name">
+
+            <button id="addDepartmentBtn">
+                <i class="fas fa-plus"></i>
+                Add
+            </button>
+
+        </div>
+
+        <p id="departmentMessage"></p>
+
+        <div id="adminDepartmentList">
+            <p class="loading">Loading...</p>
+        </div>
+
+    </div>
+
+</div>
+
 
 <script src="js/dashboard.js"></script>
 
